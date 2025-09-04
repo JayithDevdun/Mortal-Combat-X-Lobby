@@ -1,15 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.ServiceModel;
 using System.Text;
 using System.Threading.Tasks;
-using System.ServiceModel;
 using DataLib;
 
-namespace ServerLib
+namespace ContractsLib
 {
     [ServiceContract]
-    public interface LobbyServerInterface
+    public interface BusinessServerInterface
     {
         [OperationContract]
         void Login(string username);
@@ -45,8 +45,6 @@ namespace ServerLib
         List<Player> GetPlayersInRoom(string username);
 
         [OperationContract]
-        List<string> GetLobbyRooms();
-
-
+        List<LobbyRoom> GetLobbyRooms();
     }
 }

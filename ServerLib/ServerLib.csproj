@@ -45,7 +45,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="LobbyServer.cs" />
-    <Compile Include="LobbyServerInterface.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -53,6 +52,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\ContractsLib\ContractsLib.csproj">
+      <Project>{239355b3-2087-4914-bdfb-cdedb0389a87}</Project>
+      <Name>ContractsLib</Name>
+    </ProjectReference>
     <ProjectReference Include="..\DataLib\DataLib.csproj">
       <Project>{0685ac53-bfb0-4915-929f-861e0f007c1a}</Project>
       <Name>DataLib</Name>
