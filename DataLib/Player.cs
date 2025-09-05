@@ -3,22 +3,29 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Runtime.Serialization;
 
 namespace DataLib
 {
+    [DataContract]
     public class Player
     {
+        [DataMember]
         private String userName;
+
+        [DataMember]
         private LobbyRoom room;
 
         public Player(String name) 
         { 
             userName = name;
         }
+
         public string Name
         {
             get { return userName; } 
         }
+
         public LobbyRoom Room
         {
             get { return room; }

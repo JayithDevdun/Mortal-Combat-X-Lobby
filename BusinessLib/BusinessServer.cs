@@ -79,8 +79,7 @@ namespace BusinessLib
         public List<Message> GetRoomMessages(string username)
         {
             var data = GetDataChannel();
-            List<Message> list = new List<Message>();
-            list = data.GetRoomMessages(username);
+            List<Message> list = data.GetRoomMessages(username);
 
             return list;
         }
@@ -88,8 +87,7 @@ namespace BusinessLib
         public List<Player> GetPlayersInRoom(string username)
         {
             var data = GetDataChannel();
-            List<Player> list = new List<Player>();
-            list = data.GetPlayersInRoom(username);
+            List<Player> list = data.GetPlayersInRoom(username);
 
             return list;
         }
@@ -97,8 +95,8 @@ namespace BusinessLib
         public List<LobbyRoom> GetLobbyRooms()
         {
             var data = GetDataChannel();
-            List<LobbyRoom> list = new List<LobbyRoom>();
-            list = data.GetLobbyRooms();
+            List<LobbyRoom> list = data.GetLobbyRooms();
+
             return list;
         }
     }
