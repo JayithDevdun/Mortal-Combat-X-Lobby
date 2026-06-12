@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Runtime.Serialization;
 
 namespace DataLib
@@ -11,32 +7,23 @@ namespace DataLib
     public class SharedFile
     {
         [DataMember]
-        private String fileName;
+        public string FileName { get; set; }
 
         [DataMember]
-        private byte[] fileContent;
+        public byte[] FileData { get; set; }
 
         [DataMember]
-        private Player sender;
+        public Player Sender { get; set; }
 
         [DataMember]
-        private Player recipient;
-        public SharedFile(String fileName, byte[] fileContent, Player sender, Player recipient = null)
-        {
-            this.fileName = fileName;
-            this.fileContent = fileContent;
-            this.sender = sender;
-            this.recipient = recipient;
-        }
+        public Player Recipient { get; set; }
 
-        public String FileName
+        public SharedFile(string fileName, byte[] fileData, Player sender, Player recipient)
         {
-            get { return fileName; }
-        }
-
-        public byte[] FileContent 
-        {
-            get { return fileContent; }
+            FileName = fileName;
+            FileData = fileData;
+            Sender = sender;
+            Recipient = recipient;
         }
     }
 }

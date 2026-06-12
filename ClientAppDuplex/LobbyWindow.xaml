@@ -1,0 +1,170 @@
+﻿<Window x:Class="ClientAppDuplex.LobbyWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ClientAppDuplex"
+        mc:Ignorable="d"
+        Title="(Duplex) Lobby Portal" Height="720" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResizeWithGrip">
+    <Window.Resources>
+        <!-- Button Style with Animation -->
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="#FFD700"/>
+            <Setter Property="Background" Value="#2A2A72"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="#FFD700"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect ShadowDepth="2" BlurRadius="5" Color="#FFD700"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="15">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#3A3A92"/>
+                                <Setter TargetName="border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect ShadowDepth="3" BlurRadius="8" Color="#FFD700"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#1A1A52"/>
+                                <Setter TargetName="border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect ShadowDepth="1" BlurRadius="3" Color="#FFD700"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- ListBox Item Style with Background -->
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="border" Background="#2A2A72CC" CornerRadius="5" Padding="5">
+                            <Border.Effect>
+                                <DropShadowEffect ShadowDepth="2" BlurRadius="4" Color="#FFD700"/>
+                            </Border.Effect>
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#3A3A92CC"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#1A1A52CC"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- TextBox Style for Search Bar with Watermark -->
+        <Style TargetType="TextBox">
+            <Setter Property="Foreground" Value="#FFD700"/>
+            <Setter Property="Background" Value="#2A2A72"/>
+            <Setter Property="BorderBrush" Value="#FFD700"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect ShadowDepth="2" BlurRadius="5" Color="#FFD700"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10">
+                            <Grid>
+                                <ScrollViewer x:Name="PART_ContentHost"/>
+                                <TextBlock Text="Search Rooms..." Foreground="#666666"
+                                           IsHitTestVisible="False" 
+                                           Visibility="Collapsed" x:Name="Watermark"
+                                           VerticalAlignment="Center" Padding="5,0,0,0"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Text" Value="">
+                                <Setter TargetName="Watermark" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="BorderBrush" Value="#FFEC8B"/>
+                                <Setter Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect ShadowDepth="3" BlurRadius="8" Color="#FFEC8B"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <!-- Background Image -->
+        <Image Source="/Images/lobby_background.jpg" Stretch="UniformToFill" Opacity="0.98"/>
+        <!-- Semi-transparent overlay -->
+        <Border Background="#80000000" Opacity="0.5"/>
+        <!-- Main Content Grid -->
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <!-- Header with Title -->
+            <StackPanel Orientation="Horizontal" Grid.Row="0" HorizontalAlignment="Center" Margin="0,10,0,10">
+                <TextBlock Text="Lobby Portal" FontSize="36" Foreground="#FFD700" FontWeight="Bold"
+                           VerticalAlignment="Center">
+                    <TextBlock.Effect>
+                        <DropShadowEffect ShadowDepth="3" BlurRadius="6" Color="#FFD700"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+            </StackPanel>
+            <!-- Search Bar -->
+            <TextBox x:Name="txtSearch" Grid.Row="1" Width="300" Margin="0,10,0,10" 
+                     TextChanged="txtSearch_TextChanged"
+                     VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            <!-- Room List with Animation -->
+            <ListBox x:Name="lstRooms" Grid.Row="2" ScrollViewer.VerticalScrollBarVisibility="Auto" 
+                     Background="Transparent">
+                <ListBox.RenderTransform>
+                    <ScaleTransform x:Name="RoomListScale" ScaleX="1" ScaleY="1"/>
+                </ListBox.RenderTransform>
+            </ListBox>
+            <!-- Action Buttons and Logout -->
+            <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                <Button Content="Create Room" Width="120" Margin="0,0,15,0" Click="CreateRoom_Click"/>
+                <Button Content="Join Room" Width="120" Click="JoinRoom_Click"/>
+                <Button Content="Logout" Width="100" Margin="15,0,0,0" Click="Logout_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

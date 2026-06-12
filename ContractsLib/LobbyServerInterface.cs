@@ -1,10 +1,7 @@
-﻿using System;
+﻿using DataLib;
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.ServiceModel;
-using DataLib;
 
 namespace ContractsLib
 {
@@ -12,7 +9,7 @@ namespace ContractsLib
     public interface LobbyServerInterface
     {
         [OperationContract]
-        void Login(string username);
+        bool Login(string username);
 
         [OperationContract]
         void Logout(string username);
@@ -33,19 +30,34 @@ namespace ContractsLib
         void SendPrivateMessage(string senderName, string recipientName, string messageContent);
 
         [OperationContract]
-        void SendPublicFile(String senderName, String fileName, byte[] file);
+        void SendPublicFile(string senderName, string fileName, byte[] file);
 
         [OperationContract]
         void SendPrivateFile(string senderName, string recipientName, string fileName, byte[] file);
 
         [OperationContract]
-        List<Message> GetRoomMessages(string username);
+        List<Message> GetPublicMessages(string username);
+
+        [OperationContract]
+        List<Message> GetPrivateMessages(string username, string otherUser);
+
+        [OperationContract]
+        List<SharedFile> GetPublicFiles(string username);
+
+        [OperationContract]
+        List<SharedFile> GetPrivateFiles(string username, string otherUser);
 
         [OperationContract]
         List<Player> GetPlayersInRoom(string username);
 
         [OperationContract]
         List<LobbyRoom> GetLobbyRooms();
+    }
 
+    [ServiceContract]
+    public interface ILobbyCallback
+    {
+        [OperationContract(IsOneWay = true)]
+        void UpdateRoomState(List<Message> publicMessages, List<Message> privateMessages, List<SharedFile> publicFiles, List<SharedFile> privateFiles, List<Player> players);
     }
 }

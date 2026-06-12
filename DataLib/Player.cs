@@ -13,23 +13,27 @@ namespace DataLib
         [DataMember]
         private String userName;
 
-        [DataMember]
         private LobbyRoom room;
 
-        public Player(String name) 
-        { 
+        public Player(String name)
+        {
             userName = name;
         }
 
         public string Name
         {
-            get { return userName; } 
+            get { return userName; }
         }
 
         public LobbyRoom Room
         {
             get { return room; }
             set { room = value; }
+        }
+
+        public override string ToString()
+        {
+            return Name; // Display name instead of type
         }
     }
 }

@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Runtime.Serialization;
 
 namespace DataLib
@@ -17,13 +13,40 @@ namespace DataLib
         private Player recipient;
 
         [DataMember]
-        private String messageContent;
+        private string messageContent;
 
-        public Message(Player sender, Player recepient = null, String messageContent = null) 
+        // NEW: uniquely identify and order messages
+        [DataMember]
+        private string id;
+
+        [DataMember]
+        private DateTime sentAtUtc;
+
+        public Message(Player sender, Player recepient = null, string messageContent = null)
         {
             this.sender = sender;
             this.recipient = recepient;
             this.messageContent = messageContent;
+
+            // assign unique id & timestamp for popup-detection and ordering
+            id = Guid.NewGuid().ToString("N");
+            sentAtUtc = DateTime.UtcNow;
+        }
+
+        public Player Sender => sender;
+        public Player Recipient => recipient;
+        public string Content => messageContent;
+
+        // NEW: public accessors
+        public string Id => id;
+        public DateTime SentAtUtc => sentAtUtc;
+
+        public override string ToString()
+        {
+            if (recipient == null)
+                return $"{sender.Name}: {messageContent}";  // public message
+            else
+                return $" {sender.Name}: {messageContent}";
         }
     }
 }

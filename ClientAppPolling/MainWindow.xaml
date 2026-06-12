@@ -1,0 +1,117 @@
+﻿<Window x:Class="ClientAppPolling.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ClientAppPolling"
+        mc:Ignorable="d"
+        Title="Lobby Portal" Height="750" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent">
+
+    <Window.Resources>
+        <!-- Futuristic Neon Button Style -->
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="18,8"/>
+            <Setter Property="Background" Value="#802A2A72"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="#00D1FF"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="14">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#CC2A2A72"/>
+                                <Setter Property="BorderBrush" Value="#00FFFF"/>
+                                <Setter Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect ShadowDepth="0" BlurRadius="20" Color="#00FFFF"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#40101030"/>
+                                <Setter Property="BorderBrush" Value="#0099FF"/>
+                                <Setter Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect ShadowDepth="0" BlurRadius="10" Color="#0099FF"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Futuristic TextBox -->
+        <Style TargetType="TextBox">
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="Background" Value="#402A2A72"/>
+            <Setter Property="BorderBrush" Value="#00D1FF"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="CaretBrush" Value="#00D1FF"/>
+            <Setter Property="SelectionBrush" Value="#00D1FF"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <!-- Cinematic Background -->
+        <Image Source="/Images/login_background.jpg" Stretch="UniformToFill"/>
+        <!-- Dark overlay with gradient -->
+        <Rectangle>
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#AA000000" Offset="0"/>
+                    <GradientStop Color="#CC000010" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <!-- Exit Button -->
+        <Button Content="✕" Click="Exit_Click"
+                Width="50" Height="50"
+                HorizontalAlignment="Right" VerticalAlignment="Top" 
+                Margin="20"
+                FontSize="22" Background="#40FF0000" BorderBrush="#FF0000"/>
+
+        <!-- Login Panel -->
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="420">
+            <!-- Game Logo Style Title -->
+            <TextBlock Text="⚡ Enter the Lobby ⚡"
+                       FontSize="42" 
+                       Foreground="#00D1FF"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20"
+                       TextAlignment="Center">
+                <TextBlock.Effect>
+                    <DropShadowEffect ShadowDepth="0" BlurRadius="15" Color="#00D1FF"/>
+                </TextBlock.Effect>
+            </TextBlock>
+
+            <!-- Glassmorphism Login Card -->
+            <Border Background="#30FFFFFF" CornerRadius="20" Padding="25"
+                    BorderBrush="#00D1FF" BorderThickness="2">
+                <StackPanel>
+                    <TextBlock Text="Username" FontSize="18" Foreground="#00D1FF" Margin="0,0,0,8"/>
+                    <TextBox x:Name="txtUsername" Margin="0,0,0,15"/>
+
+                    <Button Content="🚀 Enter Lobby" Click="Login_Click" Height="50"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</Window>

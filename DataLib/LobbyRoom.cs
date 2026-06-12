@@ -20,15 +20,33 @@ namespace DataLib
         private List<Message> messageList;
 
         [DataMember]
-        private List<SharedFile> sharedFileList;
+        private List<SharedFile> publicFiles;
+
+        [DataMember]
+        private List<SharedFile> privateFiles;
+
+        [DataMember]
+        private List<Message> publicMessages;
+
+        [DataMember]
+        private List<Message> privateMessages;
 
         public LobbyRoom(String name) 
         {
             roomName = name;
             playerList = new List<Player>();
             messageList = new List<Message>();
-            sharedFileList = new List<SharedFile>();
+            publicMessages = new List<Message>();
+            privateMessages = new List<Message>();
+            publicFiles = new List<SharedFile>();
+            privateFiles = new List<SharedFile>();
         }
+
+        public List<Message> PublicMessages => publicMessages;
+        public List<Message> PrivateMessages => privateMessages;
+
+        public List<SharedFile> PublicFiles => publicFiles;
+        public List<SharedFile> PrivateFiles => privateFiles;
 
         public string RoomName
         {
@@ -43,11 +61,6 @@ namespace DataLib
         public List<Message> Messages
         {
             get { return messageList; }
-        }
-
-        public List<SharedFile > SharedFiles
-        { 
-            get { return sharedFileList; } 
         }
     }
 }
